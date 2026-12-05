@@ -1,28 +1,22 @@
 ---
-import "../styles/global.css";
-import Navbar from "../components/common/navbar.astro";
-import Footer from "../components/common/footer.astro";
-
-const title = "FlorishMed China | China Hospital Navigation for International Visitors";
-const description =
-  "FlorishMed China helps international visitors, expats, and global patients understand hospital options, appointment routes, payment methods, and practical access to medical care in China.";
+import '../styles/global.css';
+import Navbar from '../components/common/navbar.astro';
+import Footer from '../components/common/footer.astro';
+interface Props { title?: string; description?: string; article?: boolean; noindex?: boolean; }
+const {title='Your Independent Healthcare Navigator in China',description='Independent healthcare navigation for international visitors, expats, and patients in China. Understand hospital access, prepare for your visit, and request practical non-clinical support.',article=false,noindex=false}=Astro.props;
+const canonical=new URL(Astro.url.pathname,'https://florishmedchina.com/');
+const branch=import.meta.env.CF_PAGES_BRANCH || import.meta.env.WORKERS_CI_BRANCH;
+const preventIndex=noindex || (branch && branch !== 'main');
 ---
-
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-  </head>
-  <body>
-    <Navbar />
-    <slot />
-    <Footer />
-  </body>
-</html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} | FlorishMed China</title><meta name="description" content={description}/>
+<link rel="canonical" href={canonical}/><link rel="icon" type="image/png" href="/florishmed-transparent.png"/>
+<meta property="og:title" content={title+' | FlorishMed China'}/><meta property="og:description" content={description}/><meta property="og:type" content={article?'article':'website'}/><meta property="og:url" content={canonical}/><meta property="og:site_name" content="FlorishMed China"/>
+<meta property="og:image" content="https://florishmedchina.com/florishmed-transparent.png"/><meta property="og:image:alt" content="FlorishMed China logo"/>
+<meta name="twitter:card" content="summary"/><meta name="generator" content={Astro.generator}/>
+{preventIndex && <meta name="robots" content="noindex, nofollow"/>}
+<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'FlorishMed China',url:'https://florishmedchina.com',logo:'https://florishmedchina.com/florishmed-transparent.png',email:'hello@florishmedchina.com',description:'Independent, non-clinical healthcare navigation in mainland China.'}).replace(/</g,'\\u003c')}/>
+<slot name="head"/>
+</head><body><a class="skip" href="#main-content">Skip to content</a><Navbar/><main id="main-content"><slot/></main><Footer/></body></html>

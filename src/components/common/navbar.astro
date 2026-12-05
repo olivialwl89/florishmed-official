@@ -1,29 +1,9 @@
 ---
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/#services", label: "Services" },
-  { href: "/blog", label: "China Healthcare Guide" },
-  { href: "/#faq", label: "Patient FAQ" },
-  { href: "/#about", label: "About" },
-];
+const links=[['/','Home'],['/services/','Services'],['/cities/','Cities'],['/blog/','Patient Guide'],['/about/','About Us']];
+const active=(href:string)=>href==='/'?Astro.url.pathname==='/':Astro.url.pathname.startsWith(href);
 ---
-
-<nav class="sticky top-0 z-50 border-b border-[#35506B]/20 bg-white/95 backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
-    <a href="/" class="flex shrink-0 items-center" aria-label="FlorishMed China home">
-      <img
-        src="/florishmed-transparent.png"
-        width="2076"
-        height="757"
-        alt="FlorishMed China"
-        class="h-auto w-[180px] object-contain sm:w-[210px] lg:w-[240px]"
-      />
-    </a>
-    <div class="hidden items-center gap-7 text-sm font-semibold text-[#35506B] lg:flex">
-      {links.map((link) => <a class="transition hover:text-[#D96B4F]" href={link.href}>{link.label}</a>)}
-    </div>
-    <a class="hidden rounded-full bg-[#D96B4F] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#0B1F3A]/10 transition hover:bg-[#C85F45] lg:inline-flex" href="/contact">
-      Request Guidance
-    </a>
-  </div>
-</nav>
+<header class="site-header"><div class="wrap nav-row">
+<a class="brand" href="/" aria-label="FlorishMed China home"><img src="/florishmed-transparent.png" width="2076" height="757" alt="FlorishMed China" loading="eager"/></a>
+<nav class="desktop-nav" aria-label="Main navigation">{links.map(([href,label])=><a href={href} aria-current={active(href)?'page':undefined}>{label}</a>)}<a class="button" href="/contact/" aria-current={active('/contact/')?'page':undefined}>Get Help</a></nav>
+<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation">{links.map(([href,label])=><a href={href} aria-current={active(href)?'page':undefined}>{label}</a>)}<a class="button" href="/contact/">Get Help</a></nav></details>
+</div></header>

@@ -1,35 +1,9 @@
-<footer class="bg-[#0B1F3A] text-white">
-  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.1fr_0.8fr_1.3fr]">
-    <div>
-      <a href="/" class="inline-flex rounded-lg bg-white px-3 py-2 shadow-lg shadow-black/15" aria-label="FlorishMed China home">
-        <img
-          src="/florishmed-transparent.png"
-          width="2076"
-          height="757"
-          alt="FlorishMed China"
-          class="h-auto w-[220px] max-w-full object-contain sm:w-[260px]"
-        />
-      </a>
-      <p class="mt-4 max-w-sm text-sm leading-6 text-white/78">
-        Independent non-clinical hospital navigation guidance.
-      </p>
-      <p class="mt-5 text-sm font-semibold text-[#F3F5F7]">Email: hello@florishmedchina.com</p>
-    </div>
-    <div>
-      <p class="font-bold text-white">Explore</p>
-      <ul class="mt-4 space-y-3 text-sm text-white/72">
-        <li><a class="hover:text-[#D96B4F]" href="/#services">Services</a></li>
-        <li><a class="hover:text-[#D96B4F]" href="/blog">China Healthcare Guide</a></li>
-        <li><a class="hover:text-[#D96B4F]" href="/#faq">Patient FAQ</a></li>
-        <li><a class="hover:text-[#D96B4F]" href="/contact">Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="font-bold text-white">Disclaimer</p>
-      <p class="mt-4 text-sm leading-6 text-white/72">
-        FlorishMed China provides non-clinical education, logistics planning, and communication support. We do not diagnose, treat, prescribe, or replace licensed medical advice.
-      </p>
-      <p class="mt-6 text-xs text-white/52">© 2026 FlorishMed China. All rights reserved.</p>
-    </div>
-  </div>
-</footer>
+---
+const year=new Date().getFullYear();
+---
+<footer class="site-footer"><div class="wrap">
+<div class="footer-top"><div class="footer-brand"><a href="/" aria-label="FlorishMed China home"><img src="/florishmed-transparent.png" width="2076" height="757" alt="FlorishMed China" loading="lazy"/></a><p>Your Independent Healthcare Navigator in China</p><p>Affordable. Accessible. Reliable.</p><a class="text-link" href="mailto:hello@florishmedchina.com">hello@florishmedchina.com</a></div>
+<nav class="footer-nav" aria-label="Explore"><h2>Explore</h2><a href="/services/">Services</a><a href="/cities/">Cities</a><a href="/blog/">Patient Guide</a><a href="/about/">About Us</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></nav>
+<nav class="footer-nav" aria-label="Policies"><h2>Useful information</h2><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a><a href="/medical-disclaimer/">Medical Disclaimer</a><a href="/cities/shenzhen/">Shenzhen Guide</a><a href="/cities/guangzhou/">Guangzhou Guide</a><a href="/cities/dongguan/">Dongguan Guide</a></nav></div>
+<div class="footer-bottom"><p>FlorishMed China provides independent, non-clinical healthcare navigation services. We do not provide medical diagnosis or treatment. In a medical emergency in mainland China, call <a href="tel:120">120</a> or seek immediate medical attention.</p><p class="copyright">&copy; {year} FlorishMed China. All rights reserved.</p></div>
+</div></footer>

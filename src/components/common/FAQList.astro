@@ -1,0 +1,5 @@
+---
+import {faqs} from '../../data/faqData.js';
+const {items=faqs}=Astro.props;
+---
+<div class="faq-list">{items.map((item:{question:string;answer:string})=><details class="faq-item"><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>

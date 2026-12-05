@@ -1,0 +1,4 @@
+---
+const {eyebrow='FlorishMed China',title,description}=Astro.props;
+---
+<section class="page-hero"><div class="wrap"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1>{description&&<p class="lede">{description}</p>}<slot/></div></section>
