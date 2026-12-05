@@ -9,7 +9,7 @@ const links = [
 ---
 
 <nav class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-surface)] backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
     <a href="/" class="flex shrink-0 items-center" aria-label="FlorishMed China home">
       <img
         src="/florishmed-purple-transparent.png"
@@ -19,11 +19,18 @@ const links = [
         class="h-auto w-[180px] object-contain sm:w-[210px] lg:w-[240px]"
       />
     </a>
-    <div class="hidden items-center gap-7 text-sm font-semibold text-[var(--color-secondary)] lg:flex">
-      {links.map((link) => <a class="transition hover:text-[var(--color-primary)]" href={link.href}>{link.label}</a>)}
+    <div class="header-menu hidden shrink-0 items-center whitespace-nowrap font-semibold text-[var(--color-primary)] lg:flex">
+      {links.map((link) => <a class="transition hover:text-[var(--color-secondary)]" href={link.href}>{link.label}</a>)}
     </div>
-    <a class="hidden rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-sm font-bold text-[var(--color-white)] shadow-lg shadow-[var(--color-border)] transition hover:bg-[var(--color-heading)] lg:inline-flex" href="/contact">
+    <a class="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-primary)] px-4 py-2.5 text-lg font-semibold text-[var(--color-white)] shadow-lg shadow-[var(--color-border)] transition hover:bg-[var(--color-heading)] lg:inline-flex xl:px-5" href="/contact">
       Request Guidance
     </a>
   </div>
 </nav>
+
+<style>
+  .header-menu {
+    font-size: clamp(16px, 1.5625vw, 20px);
+    gap: clamp(12px, calc(7.8125vw - 68px), 32px);
+  }
+</style>
