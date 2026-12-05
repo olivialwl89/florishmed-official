@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { isPublishedArticle } from "../../lib/seo.js";
 import { blogPosts } from "../../data/blogData.js";
 import Breadcrumbs from "../../components/blog/Breadcrumbs.astro";
 
@@ -16,12 +17,12 @@ const { post } = Astro.props;
 const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
 ---
 
-<Base title={post.title}>
+<Base title={`${post.title} | FlorishMed China`} description={post.description} noindex={!isPublishedArticle(post)} type="article">
   <article class="max-w-4xl mx-auto px-6 py-20">
     <Breadcrumbs
       items={[
         { label: "Inicio", href: "/" },
-        { label: "Blog", href: "/blog" },
+        { label: "Blog", href: "/blog/" },
         { label: post.title },
       ]}
     />
@@ -46,7 +47,7 @@ const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
     />
 
     <a
-      href="/blog"
+      href="/blog/"
       class="inline-block my-6 px-6 py-2 bg-[var(--color-primary)] text-[var(--color-white)] rounded-full hover:bg-[var(--color-heading)] transition"
     >
       Volver al Blog
@@ -63,7 +64,7 @@ const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
           <div class="grid gap-6 md:grid-cols-2">
             {relatedPosts.map((p) => (
               <article class="bg-[var(--color-surface)] rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition">
-                <a href={`/blog/${p.slug}`} class="block">
+                <a href={`/blog/${p.slug}/`} class="block">
                   <img
                     src={p.image}
                     alt={p.title}
@@ -72,7 +73,7 @@ const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
                 </a>
                 <div class="p-4 flex flex-col justify-between h-full">
                   <h3 class="text-lg font-bold text-[var(--color-heading)] mb-2">
-                    <a href={`/blog/${p.slug}`} class="hover:underline">
+                    <a href={`/blog/${p.slug}/`} class="hover:underline">
                       {p.title}
                     </a>
                   </h3>

@@ -2,13 +2,15 @@
 import Navbar from '../components/common/navbar.astro';
 import Footer from '../components/common/footer.astro';
 import "../styles/global.css";
-const title = Astro.props.title ?? "Legal Staff";
+import SEO from "../components/common/SEO.astro";
+
 ---
-<html lang="es">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{title}</title>
+    <SEO {...Astro.props} />
   </head>
   <body class="font-sans">
     <Navbar />

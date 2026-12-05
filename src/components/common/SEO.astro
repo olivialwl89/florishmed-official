@@ -1,0 +1,13 @@
+---
+import { canonicalUrl, HOME_TITLE, HOME_DESCRIPTION } from '../../lib/seo.js';
+const { title = HOME_TITLE, description = HOME_DESCRIPTION, noindex = false, type = 'website' } = Astro.props;
+const canonical = canonicalUrl(Astro.url.pathname);
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />

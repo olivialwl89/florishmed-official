@@ -1,0 +1,33 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { blogPosts } from '../src/data/blogData.js';
+import { canonicalUrl, isPublishedArticle } from '../src/lib/seo.js';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const routes = ['/', '/blog/', '/contact/', ...blogPosts.map(p => '/blog/' + p.slug + '/')];
+const titles = new Set(); const descriptions = new Set(); const indexed = [];
+for (const route of routes) {
+ const html = await fs.readFile(path.join(root, 'dist', route, 'index.html'), 'utf8');
+ const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+ const description = html.match(/<meta name="description" content="([^"]+)"/ )?.[1];
+ const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+ const robots = html.match(/<meta name="robots" content="([^"]+)"/)?.[1];
+ assert(title && !titles.has(title), 'Missing or duplicate title: ' + route);titles.add(title);
+ assert(description && !descriptions.has(description), 'Missing or duplicate description: ' + route);descriptions.add(description);
+ assert.equal(canonical, canonicalUrl(route));
+ assert.equal((html.match(/<h1[ >]/g)||[]).length, 1, 'H1 count: ' + route);
+ assert(html.includes('<html lang="en">'), 'Page language: ' + route);
+ const post = blogPosts.find(p => route === '/blog/' + p.slug + '/');
+ assert.equal(robots, post && !isPublishedArticle(post) ? 'noindex, follow' : 'index, follow');
+ assert(!/\bnofollow\b/i.test(html), 'Unexpected nofollow: ' + route);
+ if(robots === 'index, follow') indexed.push(canonical);
+}
+const xml = await fs.readFile(path.join(root,'dist/sitemap.xml'),'utf8');
+assert(xml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'));
+const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+assert.deepEqual(urls.sort(),indexed.sort());
+const robots = await fs.readFile(path.join(root,'dist/robots.txt'),'utf8');
+assert(robots.includes('Allow: /'));assert(robots.includes('Sitemap: https://florishmedchina.com/sitemap.xml'));
+assert.equal(canonicalUrl('/blog/index.html'), 'https://florishmedchina.com/blog/');
+console.log(JSON.stringify({pagesVerified:routes.length,indexablePages:indexed.length,draftArticles:routes.length-indexed.length,sitemap:urls},null,2));

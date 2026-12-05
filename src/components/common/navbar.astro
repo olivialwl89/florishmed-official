@@ -2,7 +2,7 @@
 const links = [
   { href: "/", label: "Home" },
   { href: "/#services", label: "Services" },
-  { href: "/blog", label: "China Healthcare Guide" },
+  { href: "/blog/", label: "China Healthcare Guide" },
   { href: "/#faq", label: "FAQ" },
   { href: "/#about", label: "About" },
 ];
@@ -22,7 +22,7 @@ const links = [
     <div class="header-menu hidden shrink-0 items-center whitespace-nowrap font-semibold text-[var(--color-primary)] lg:flex">
       {links.map((link) => <a class="transition hover:text-[var(--color-secondary)]" href={link.href}>{link.label}</a>)}
     </div>
-    <a class="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-primary)] px-4 py-2.5 text-lg font-semibold text-[var(--color-white)] shadow-lg shadow-[var(--color-border)] transition hover:bg-[var(--color-heading)] lg:inline-flex xl:px-5" href="/contact">
+    <a class="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--color-primary)] px-4 py-2.5 text-lg font-semibold text-[var(--color-white)] shadow-lg shadow-[var(--color-border)] transition hover:bg-[var(--color-heading)] lg:inline-flex xl:px-5" href="/contact/">
       Request Guidance
     </a>
   </div>

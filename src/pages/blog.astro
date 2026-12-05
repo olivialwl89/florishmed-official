@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { blogPosts } from "../data/blogData.js";
 ---
 
-<Layout>
+<Layout title="China Healthcare Guide | FlorishMed China" description="Explore practical guides to hospital visits in China, including public and private hospitals, appointment routes, payment preparation, and insurance questions.">
   <main>
     <section class="bg-[var(--color-lavender)] px-5 py-20 text-[var(--color-text)]">
       <div class="mx-auto max-w-7xl">
@@ -23,7 +23,7 @@ import { blogPosts } from "../data/blogData.js";
             <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--color-secondary)]">Guide</p>
             <h2 class="mt-4 text-2xl font-extrabold leading-8 text-[var(--color-heading)]">{post.title}</h2>
             <p class="mt-4 flex-1 leading-7 text-[var(--color-text)]">{post.description}</p>
-            <a href="/contact" class="mt-6 font-extrabold text-[var(--color-secondary)]">Ask about this topic</a>
+            <a href="/contact/" class="mt-6 font-extrabold text-[var(--color-secondary)]">Ask about this topic</a>
           </article>
         ))}
       </div>
