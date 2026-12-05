@@ -1,4 +1,6 @@
-export const blogPosts = [
+import { articleContent, articleSources } from "./articleContent.js";
+
+const topics = [
   {
     id: 1,
     title: "Can Foreigners Visit Public Hospitals in China?",
@@ -42,3 +44,12 @@ export const blogPosts = [
     slug: "chinese-hospitals-international-insurance",
   },
 ];
+
+export const blogPosts = topics.map(post => ({
+  ...post,
+  ...articleContent[post.slug],
+  date: '2026-12-05',
+  dateModified: '2026-12-05',
+  author: 'FlorishMed China',
+  sources: articleContent[post.slug].sources.map(key => articleSources[key]),
+}));

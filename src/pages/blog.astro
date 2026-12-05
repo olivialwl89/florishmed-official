@@ -10,8 +10,8 @@ import { blogPosts } from "../data/blogData.js";
         <p class="text-sm font-bold uppercase tracking-[0.22em] text-[var(--color-secondary)]">FlorishMed China</p>
         <h1 class="mt-4 max-w-4xl text-4xl font-extrabold md:text-6xl">China Healthcare Guide</h1>
         <p class="mt-6 max-w-3xl text-lg leading-8 text-[var(--color-text)]">
-          Placeholder guide topics for international visitors, expats, and global patients preparing to understand
-          hospital access in China. These articles avoid unsupported statistics and medical claims.
+          Practical, source-linked guides for international visitors, expats, and global patients preparing to understand
+          hospital access in China. Check local policies and hospital requirements before your visit.
         </p>
       </div>
     </section>
@@ -21,9 +21,9 @@ import { blogPosts } from "../data/blogData.js";
         {blogPosts.map((post) => (
           <article class="flex min-h-64 flex-col rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm">
             <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--color-secondary)]">Guide</p>
-            <h2 class="mt-4 text-2xl font-extrabold leading-8 text-[var(--color-heading)]">{post.title}</h2>
+            <h2 class="mt-4 text-2xl font-extrabold leading-8 text-[var(--color-heading)]"><a href={`/blog/${post.slug}/`} class="hover:underline">{post.title}</a></h2>
             <p class="mt-4 flex-1 leading-7 text-[var(--color-text)]">{post.description}</p>
-            <a href="/contact/" class="mt-6 font-extrabold text-[var(--color-secondary)]">Ask about this topic</a>
+            <a href={`/blog/${post.slug}/`} class="mt-6 font-extrabold text-[var(--color-secondary)]">Read the guide</a>
           </article>
         ))}
       </div>

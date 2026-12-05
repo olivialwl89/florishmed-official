@@ -116,7 +116,7 @@ const disclaimer = "FlorishMed China provides non-clinical hospital navigation a
           <a href="/blog/" class="font-extrabold text-[var(--color-secondary)]">View all guide topics</a>
         </div>
         <div class="mt-10 grid gap-5 md:grid-cols-3">
-          {blogPosts.slice(0, 3).map((post) => <article class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm"><h3 class="text-xl font-extrabold leading-7 text-[var(--color-heading)]">{post.title}</h3><p class="mt-4 leading-7 text-[var(--color-text)]">{post.description}</p></article>)}
+          {blogPosts.slice(0, 3).map((post) => <article class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm"><h3 class="text-xl font-extrabold leading-7 text-[var(--color-heading)]"><a href={`/blog/${post.slug}/`} class="hover:underline">{post.title}</a></h3><p class="mt-4 leading-7 text-[var(--color-text)]">{post.description}</p></article>)}
         </div>
       </div>
     </section>

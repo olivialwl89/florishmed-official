@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { isPublishedArticle } from "../../lib/seo.js";
+import { canonicalUrl, isPublishedArticle } from "../../lib/seo.js";
 import { blogPosts } from "../../data/blogData.js";
 import Breadcrumbs from "../../components/blog/Breadcrumbs.astro";
 
@@ -12,6 +12,19 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  datePublished: post.date,
+  dateModified: post.dateModified,
+  inLanguage: 'en',
+  mainEntityOfPage: canonicalUrl(Astro.url.pathname),
+  author: { '@type': 'Organization', name: post.author, url: 'https://florishmedchina.com/' },
+  publisher: { '@type': 'Organization', name: 'FlorishMed China', url: 'https://florishmedchina.com/' },
+  citation: post.sources.map(source => source.url),
+};
 
 // Filtrar artículos relacionados
 const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
@@ -21,36 +34,42 @@ const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
   <article class="max-w-4xl mx-auto px-6 py-20">
     <Breadcrumbs
       items={[
-        { label: "Inicio", href: "/" },
+        { label: "Home", href: "/" },
         { label: "Blog", href: "/blog/" },
         { label: post.title },
       ]}
     />
 
-    <img
-      src={post.image}
-      alt={post.title}
-      class="w-full h-96 object-cover rounded-2xl shadow mb-8"
-    />
+    {post.image && <img src={post.image} alt={post.title} class="w-full h-96 object-cover rounded-2xl shadow mb-8" />}
 
     <h1 class="text-3xl md:text-4xl font-bold text-[var(--color-heading)] mb-4">
       {post.title}
     </h1>
 
     <p class="text-[var(--color-text)] text-sm mb-8">
-      {post.date} • {post.author}
+      Published and sources checked: <time datetime={post.date}>5 December 2026</time> · {post.author}
     </p>
 
     <div
-      class="prose prose-lg max-w-none text-[var(--color-text)]"
+      class="article-content prose prose-lg max-w-none text-[var(--color-text)]"
       set:html={post.content}
     />
+
+    <aside class="mt-8 rounded-lg border border-[var(--color-border)] bg-[var(--color-lavender)] p-5 text-sm leading-7" aria-label="Scope of this guide">
+      <strong>Scope of this guide:</strong> Mainland China; sources checked on 5 December 2026. National rules, local policies and hospital examples have different scopes. Confirm current arrangements with the hospital, insurer or relevant authority. FlorishMed China provides non-clinical navigation, not diagnosis, treatment, legal or insurance advice. We do not guarantee appointments, admission, coverage or outcomes. This is not a medically reviewed clinical resource. For urgent medical needs, seek local emergency assistance rather than using our enquiry form.
+    </aside>
+    <section class="article-content mt-8" aria-labelledby="article-sources">
+      <h2 id="article-sources">Official sources and further reading</h2>
+      <p>Sources support the relevant statements above. Chinese-language policy references are paraphrased for practical guidance; the official text and the provider's current instructions govern.</p>
+      <ul>{post.sources.map(source => <li><a href={source.url}>{source.title}</a><span class="block text-sm">{source.scope}</span></li>)}</ul>
+    </section>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
 
     <a
       href="/blog/"
       class="inline-block my-6 px-6 py-2 bg-[var(--color-primary)] text-[var(--color-white)] rounded-full hover:bg-[var(--color-heading)] transition"
     >
-      Volver al Blog
+      Back to the Healthcare Guide
     </a>
 
     <!-- Artículos relacionados -->
@@ -58,20 +77,16 @@ const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
       relatedPosts.length > 0 && (
         <section class="mt-2">
           <h2 class="text-2xl md:text-3xl font-bold text-[var(--color-heading)] mb-6">
-            Artículos Relacionados
+            Related guides
           </h2>
 
           <div class="grid gap-6 md:grid-cols-2">
             {relatedPosts.map((p) => (
               <article class="bg-[var(--color-surface)] rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition">
                 <a href={`/blog/${p.slug}/`} class="block">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    class="w-full h-48 object-cover"
-                  />
+                  {p.image && <img src={p.image} alt={p.title} class="w-full h-48 object-cover" />}
                 </a>
-                <div class="p-4 flex flex-col justify-between h-full">
+                <div class="p-4 flex flex-col justify-between">
                   <h3 class="text-lg font-bold text-[var(--color-heading)] mb-2">
                     <a href={`/blog/${p.slug}/`} class="hover:underline">
                       {p.title}
