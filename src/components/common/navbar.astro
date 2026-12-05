@@ -8,7 +8,7 @@ const links = [
 ];
 ---
 
-<nav class="sticky top-0 z-50 border-b border-[#35506B]/20 bg-white/95 backdrop-blur">
+<nav class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-surface)] backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
     <a href="/" class="flex shrink-0 items-center" aria-label="FlorishMed China home">
       <img
@@ -19,10 +19,10 @@ const links = [
         class="h-auto w-[180px] object-contain sm:w-[210px] lg:w-[240px]"
       />
     </a>
-    <div class="hidden items-center gap-7 text-sm font-semibold text-[#35506B] lg:flex">
-      {links.map((link) => <a class="transition hover:text-[#D96B4F]" href={link.href}>{link.label}</a>)}
+    <div class="hidden items-center gap-7 text-sm font-semibold text-[var(--color-secondary)] lg:flex">
+      {links.map((link) => <a class="transition hover:text-[var(--color-primary)]" href={link.href}>{link.label}</a>)}
     </div>
-    <a class="hidden rounded-full bg-[#D96B4F] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#0B1F3A]/10 transition hover:bg-[#C85F45] lg:inline-flex" href="/contact">
+    <a class="hidden rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-sm font-bold text-[var(--color-white)] shadow-lg shadow-[var(--color-border)] transition hover:bg-[var(--color-heading)] lg:inline-flex" href="/contact">
       Request Guidance
     </a>
   </div>

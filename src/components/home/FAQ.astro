@@ -4,7 +4,7 @@ import { faqs } from "../../data/faqData.js";
 
 <section class="py-20 bg-base-200">
   <div class="max-w-5xl mx-auto px-6">
-    <h2 class="text-3xl md:text-4xl font-bold text-center text-[#2F855A] mb-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-[var(--color-heading)] mb-8">
       Frequently Asked Questions
     </h2>
 
@@ -13,10 +13,10 @@ import { faqs } from "../../data/faqData.js";
         faqs.map((faq, index) => (
           <div class="collapse collapse-plus border border-base-300 bg-base-100 rounded-lg">
             <input type="radio" name="faq-accordion" checked={index === 0} />
-            <div class="collapse-title text-lg font-semibold text-[#2F855A]">
+            <div class="collapse-title text-lg font-semibold text-[var(--color-heading)]">
               {faq.question}
             </div>
-            <div class="collapse-content text-gray-600">
+            <div class="collapse-content text-[var(--color-text)]">
               <p>{faq.answer}</p>
             </div>
           </div>

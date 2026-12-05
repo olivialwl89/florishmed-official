@@ -3,48 +3,57 @@
   themes: light;
 }
 
-:root {
-  --color-primary: #661b8d;
-  --color-secondary: #35506b;
-  --color-accent: #d96b4f;
-  --color-background: #661b8d;
-  --color-surface: #ffffff;
-  --color-text: #1f2933;
-  --color-muted: #6b7280;
-  --color-white: #ffffff;
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --color-primary: #59358C;
+  --color-secondary: #7954A1;
+  --color-heading: #34234D;
+  --color-lavender: #F1EBF8;
+  --color-alternate: #FAF8FD;
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-text: #475569;
+  --color-border: #E5DDF0;
+  --color-white: #FFFFFF;
+  --color-accent: var(--color-secondary);
+  --color-muted: var(--color-text);
+  --color-primary-content: var(--color-white);
+  --color-secondary-content: var(--color-white);
+  --color-base-100: var(--color-background);
+  --color-base-200: var(--color-alternate);
+  --color-base-300: var(--color-border);
+  --color-base-content: var(--color-text);
+  --color-footer-text: var(--color-lavender);
+  --color-focus: var(--color-secondary);
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  :is(h1, h2, h3, h4, h5, h6) { color: var(--color-heading); }
+  a { color: var(--color-secondary); text-decoration: none; }
+  a:hover { color: var(--color-primary); }
+  :is(input, select, textarea, button) { font: inherit; }
+  :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
+  }
+  ::placeholder { color: var(--color-text); opacity: 1; }
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .prose { color: var(--color-text); }
+  .prose :is(h1, h2, h3, h4, strong) { color: var(--color-heading); }
+  .prose a { color: var(--color-secondary); text-decoration: underline; }
 }
 
-body {
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-}
-
-/* Purple page backgrounds; white cards retain their existing dark text. */
-body > footer,
-main > section {
-  background-color: var(--color-background);
-  color: var(--color-white);
-}
-
-main > section :is(h1, h2, h3, p):not(.bg-white, .bg-white *) {
-  color: var(--color-white);
-}
-
-a {
-  text-decoration: none;
-}
-
-input,
-select,
-textarea,
-button {
-  font: inherit;
-}
+/* Keep links legible against the dark footer in every interaction state. */
+footer a:not([aria-label]) { color: var(--color-footer-text); }
+footer a:not([aria-label]):hover { color: var(--color-white); text-decoration: underline; }

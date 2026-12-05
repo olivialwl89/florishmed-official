@@ -17,8 +17,8 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
           href={`${baseUrl}?page=${page}`}
           class={`join-item font-bold p-2 px-4 rounded ${
             page === currentPage
-              ? "bg-[#2F855A] text-white hover:bg-[#16683f]"
-              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-100"
+              ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-heading)]"
+              : "bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-lavender)]"
           }`}
           aria-label={`Page ${page}`}
         >
