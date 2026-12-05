@@ -4,10 +4,10 @@
 }
 
 :root {
-  --color-primary: #0b1f3a;
+  --color-primary: #661b8d;
   --color-secondary: #35506b;
   --color-accent: #d96b4f;
-  --color-background: #f3f5f7;
+  --color-background: #661b8d;
   --color-surface: #ffffff;
   --color-text: #1f2933;
   --color-muted: #6b7280;
@@ -25,6 +25,17 @@ body {
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
+}
+
+/* Purple page backgrounds; white cards retain their existing dark text. */
+body > footer,
+main > section {
+  background-color: var(--color-background);
+  color: var(--color-white);
+}
+
+main > section :is(h1, h2, h3, p):not(.bg-white, .bg-white *) {
+  color: var(--color-white);
 }
 
 a {
